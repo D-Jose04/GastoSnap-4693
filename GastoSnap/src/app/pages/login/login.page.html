@@ -1,0 +1,74 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>GastoSnap — Iniciar Sesión</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form #loginForm="ngForm" (ngSubmit)="onSubmit(loginForm)">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Bienvenido</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <!-- Correo -->
+        <ion-item>
+          <ion-label position="stacked">Correo electrónico *</ion-label>
+          <ion-input
+            type="email"
+            name="correo"
+            [(ngModel)]="credenciales.correo"
+            #correo="ngModel"
+            required
+            email
+            placeholder="correo@ejemplo.com"
+          ></ion-input>
+        </ion-item>
+        <ion-text color="danger" *ngIf="correo.invalid && (correo.dirty || correo.touched)">
+          <small style="padding-left: 16px; display: block;">
+            Ingresa un correo electrónico válido.
+          </small>
+        </ion-text>
+
+        <!-- Contraseña -->
+        <ion-item class="ion-margin-top">
+          <ion-label position="stacked">Contraseña *</ion-label>
+          <ion-input
+            type="password"
+            name="password"
+            [(ngModel)]="credenciales.password"
+            #password="ngModel"
+            required
+            minlength="6"
+            placeholder="Mínimo 6 caracteres"
+          ></ion-input>
+        </ion-item>
+        <ion-text color="danger" *ngIf="password.invalid && (password.dirty || password.touched)">
+          <small style="padding-left: 16px; display: block;">
+            La contraseña es obligatoria (mínimo 6 caracteres).
+          </small>
+        </ion-text>
+
+        <ion-button
+          type="submit"
+          expand="block"
+          color="primary"
+          class="ion-margin-top"
+          [disabled]="loginForm.invalid"
+        >
+          Iniciar Sesión
+        </ion-button>
+
+        <ion-button
+          type="button"
+          expand="block"
+          fill="clear"
+          routerLink="/registro"
+        >
+          ¿No tienes cuenta? Regístrate aquí
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </form>
+</ion-content>

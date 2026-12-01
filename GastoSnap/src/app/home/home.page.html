@@ -1,0 +1,97 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>
+      {{ usuario?.nombre || 'Usuario' }} — {{ ultimosCuatroCarne }}
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="cerrarSesion()">
+        Salir
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- Resumen y Filtro por Categoría -->
+  <ion-card>
+    <ion-card-content>
+      <div class="resumen-total">
+        <span>Total acumulado</span>
+        <h2>Q{{ totalAcumulado | number:'1.2-2' }}</h2>
+      </div>
+
+      <ion-item lines="none" class="ion-no-padding ion-margin-top">
+        <ion-label position="stacked">Filtrar por categoría</ion-label>
+        <ion-select
+          [(ngModel)]="categoriaSeleccionada"
+          (ionChange)="onCambioCategoria()"
+          interface="popover"
+        >
+          <ion-select-option *ngFor="let cat of categoriasFiltro" [value]="cat">
+            {{ cat }}
+          </ion-select-option>
+        </ion-select>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Mensaje cuando no hay gastos -->
+  <div *ngIf="!cargando && gastosFiltrados.length === 0" class="estado-vacio">
+    <ion-card>
+      <ion-card-content class="ion-text-center">
+        <p>No hay gastos registrados para mostrar.</p>
+        <p><small>Usa el botón + para registrar tu primer gasto.</small></p>
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- Listado de Gastos en ion-card -->
+  <ion-list *ngIf="gastosFiltrados.length > 0" lines="none">
+    <ion-card *ngFor="let gasto of gastosFiltrados">
+      <ion-card-content>
+        <div class="gasto-header">
+          <div>
+            <h3 class="gasto-titulo">{{ gasto.descripcion }}</h3>
+            <small class="gasto-fecha">{{ gasto.fecha | date:'dd/MM/yyyy' }}</small>
+          </div>
+          <div class="gasto-monto">
+            <strong>Q{{ gasto.monto | number:'1.2-2' }}</strong>
+          </div>
+        </div>
+
+        <p *ngIf="gasto.nota" class="gasto-nota">{{ gasto.nota }}</p>
+
+        <div class="gasto-footer">
+          <ion-chip color="primary">
+            <ion-label>{{ gasto.categoria }}</ion-label>
+          </ion-chip>
+
+          <img
+            *ngIf="obtenerUrlFoto(gasto)"
+            [src]="obtenerUrlFoto(gasto)!"
+            alt="Recibo"
+            class="miniatura-recibo"
+          />
+        </div>
+
+        <div class="gasto-acciones">
+          <ion-button
+            fill="clear"
+            color="danger"
+            size="small"
+            (click)="confirmarEliminar(gasto)"
+          >
+            Eliminar
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </ion-list>
+
+  <!-- Botón flotante para agregar gasto -->
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed">
+    <ion-fab-button color="primary" (click)="irANuevoGasto()">
+      +
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

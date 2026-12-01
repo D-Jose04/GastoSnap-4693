@@ -1,0 +1,114 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>GastoSnap — Crear Cuenta</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form #registroForm="ngForm" (ngSubmit)="onSubmit(registroForm)">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Registro de Usuario</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <!-- Nombre -->
+        <ion-item>
+          <ion-label position="stacked">Nombre completo *</ion-label>
+          <ion-input
+            type="text"
+            name="nombre"
+            [(ngModel)]="modelo.nombre"
+            #nombre="ngModel"
+            required
+            minlength="3"
+            placeholder="Ej. Juan Pérez"
+          ></ion-input>
+        </ion-item>
+        <ion-text color="danger" *ngIf="nombre.invalid && (nombre.dirty || nombre.touched)">
+          <small style="padding-left: 16px; display: block;">
+            El nombre es obligatorio (mínimo 3 caracteres).
+          </small>
+        </ion-text>
+
+        <!-- Correo -->
+        <ion-item class="ion-margin-top">
+          <ion-label position="stacked">Correo electrónico *</ion-label>
+          <ion-input
+            type="email"
+            name="correo"
+            [(ngModel)]="modelo.correo"
+            #correo="ngModel"
+            required
+            email
+            placeholder="correo@ejemplo.com"
+          ></ion-input>
+        </ion-item>
+        <ion-text color="danger" *ngIf="correo.invalid && (correo.dirty || correo.touched)">
+          <small style="padding-left: 16px; display: block;">
+            Ingresa un correo electrónico válido.
+          </small>
+        </ion-text>
+
+        <!-- Contraseña -->
+        <ion-item class="ion-margin-top">
+          <ion-label position="stacked">Contraseña *</ion-label>
+          <ion-input
+            type="password"
+            name="password"
+            [(ngModel)]="modelo.password"
+            #password="ngModel"
+            required
+            minlength="6"
+            placeholder="Mínimo 6 caracteres"
+          ></ion-input>
+        </ion-item>
+        <ion-text color="danger" *ngIf="password.invalid && (password.dirty || password.touched)">
+          <small style="padding-left: 16px; display: block;">
+            Mínimo 6 caracteres.
+          </small>
+        </ion-text>
+
+        <!-- Confirmar Contraseña -->
+        <ion-item class="ion-margin-top">
+          <ion-label position="stacked">Confirmar contraseña *</ion-label>
+          <ion-input
+            type="password"
+            name="confirmarPassword"
+            [(ngModel)]="modelo.confirmarPassword"
+            #confirmar="ngModel"
+            required
+            placeholder="Repite tu contraseña"
+          ></ion-input>
+        </ion-item>
+        <ion-text
+          color="danger"
+          *ngIf="(confirmar.dirty || confirmar.touched) && !passwordsCoinciden"
+        >
+          <small style="padding-left: 16px; display: block;">
+            Las contraseñas no coinciden.
+          </small>
+        </ion-text>
+
+        <ion-button
+          type="submit"
+          expand="block"
+          color="primary"
+          class="ion-margin-top"
+          [disabled]="registroForm.invalid || !passwordsCoinciden"
+        >
+          Registrarme
+        </ion-button>
+
+        <ion-button
+          type="button"
+          expand="block"
+          fill="clear"
+          routerLink="/login"
+        >
+          ¿Ya tienes cuenta? Inicia sesión
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </form>
+</ion-content>

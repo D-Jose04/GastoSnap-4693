@@ -1,0 +1,7 @@
+{
+  "name": "GastoSnap",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

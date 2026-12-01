@@ -1,0 +1,136 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home" text="Volver"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Nuevo Gasto</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <form [formGroup]="gastoForm" (ngSubmit)="guardarGasto()">
+    <ion-card>
+      <ion-card-content>
+        <!-- Descripción -->
+        <ion-item>
+          <ion-label position="stacked">Descripción *</ion-label>
+          <ion-input
+            type="text"
+            formControlName="descripcion"
+            placeholder="Ej. Almuerzo, Uber, Supermercado"
+          ></ion-input>
+        </ion-item>
+        <ion-text color="danger" *ngIf="campoInvalido('descripcion')">
+          <small class="error-msg">
+            Ingresa una descripción válida (mínimo 3 caracteres).
+          </small>
+        </ion-text>
+
+        <!-- Monto -->
+        <ion-item class="ion-margin-top">
+          <ion-label position="stacked">Monto (Q) *</ion-label>
+          <ion-input
+            type="number"
+            step="0.01"
+            formControlName="monto"
+            placeholder="0.00"
+          ></ion-input>
+        </ion-item>
+        <ion-text color="danger" *ngIf="campoInvalido('monto')">
+          <small class="error-msg">
+            El monto es obligatorio y debe ser mayor a Q0.00.
+          </small>
+        </ion-text>
+
+        <!-- Categoría -->
+        <ion-item class="ion-margin-top">
+          <ion-label position="stacked">Categoría *</ion-label>
+          <ion-select
+            formControlName="categoria"
+            placeholder="Selecciona una categoría"
+            interface="popover"
+          >
+            <ion-select-option *ngFor="let cat of categorias" [value]="cat">
+              {{ cat }}
+            </ion-select-option>
+          </ion-select>
+        </ion-item>
+        <ion-text color="danger" *ngIf="campoInvalido('categoria')">
+          <small class="error-msg">Debes seleccionar una categoría.</small>
+        </ion-text>
+
+        <!-- Fecha -->
+        <ion-item class="ion-margin-top">
+          <ion-label position="stacked">Fecha *</ion-label>
+          <ion-input type="date" formControlName="fecha"></ion-input>
+        </ion-item>
+        <ion-text color="danger" *ngIf="campoInvalido('fecha')">
+          <small class="error-msg">La fecha es obligatoria.</small>
+        </ion-text>
+
+        <!-- Nota opcional -->
+        <ion-item class="ion-margin-top">
+          <ion-label position="stacked">Nota adicional (opcional)</ion-label>
+          <ion-textarea
+            rows="2"
+            formControlName="nota"
+            placeholder="Detalle opcional del gasto"
+          ></ion-textarea>
+        </ion-item>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Sección de Fotografía del Recibo -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title class="subtitulo-card">Comprobante / Recibo</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <div class="botones-camara">
+          <ion-button
+            type="button"
+            expand="block"
+            fill="outline"
+            (click)="capturarFoto(false)"
+          >
+            Tomar Foto con Cámara
+          </ion-button>
+
+          <ion-button
+            type="button"
+            expand="block"
+            fill="clear"
+            size="small"
+            (click)="capturarFoto(true)"
+          >
+            Seleccionar de galería
+          </ion-button>
+        </div>
+
+        <div *ngIf="fotoBase64" class="preview-container ion-margin-top">
+          <img [src]="fotoBase64" alt="Vista previa del recibo" class="preview-img" />
+          <ion-button
+            type="button"
+            fill="clear"
+            color="danger"
+            size="small"
+            (click)="quitarFoto()"
+          >
+            Quitar fotografía
+          </ion-button>
+        </div>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- Botón Guardar -->
+    <ion-button
+      type="submit"
+      expand="block"
+      color="primary"
+      class="ion-margin-top"
+      [disabled]="gastoForm.invalid || guardando"
+    >
+      Guardar Gasto
+    </ion-button>
+  </form>
+</ion-content>
