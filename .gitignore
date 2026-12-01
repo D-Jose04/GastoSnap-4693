@@ -1,0 +1,14 @@
+@"
+node_modules/
+**/node_modules/
+GastoSnap/www/
+GastoSnap/.angular/
+GastoSnap/android/.gradle/
+GastoSnap/android/build/
+GastoSnap/android/app/build/
+GastoSnap/android/local.properties
+.DS_Store
+"@ | Set-Content -Path .gitignore -Encoding UTF8
+
+Remove-Item -Recurse -Force GastoSnap\.git -ErrorAction SilentlyContinue
+Remove-Item -Recurse -Force gastosnap-backend\.git -ErrorAction SilentlyContinue
